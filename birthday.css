@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body { 
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #b5fffc 50%, #ffe08c 75%, #ffb382 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+  
+  height: 100vh;
+  overflow-x: hidden; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+}
+
+h2.special-wish {
+  font-size: 1.1em;
+  line-height: 1.5; 
+  max-width: 80%; 
+  margin-left: auto;  
+  margin-right: auto; 
+  text-align: center; 
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-size: 3em;
+  
+  background: -webkit-linear-gradient(45deg, #FF6B9C, #4D96FF, #6BCB77, #FFD93D);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite; 
+  
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  animation: bounce 1.5s infinite;
+  margin-bottom: 0.3em;
+}
+
+h2 {
+  font-size: 1.5em;
+  color: #6a66ff; 
+  margin-bottom: 2em;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.cake {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  perspective: 800px;
+}
+
+.layer {
+  position: relative;
+  width: 220px;
+  height: 40px;
+  border-radius: 50% / 25%;
+  margin-top: -10px;
+  box-shadow: inset 0 -8px rgba(0, 0, 0, 0.1);
+  animation: drop 1s ease-out forwards;
+  transform: translateY(-300px);
+  opacity: 0;
+}
+
+@keyframes drop {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.layer:nth-child(1) { background: #6BCB77; animation-delay: 0.3s; } 
+.layer:nth-child(2) { background: #FFD93D; animation-delay: 0.9s; } 
+.layer:nth-child(3) { background: #4D96FF; animation-delay: 1.5s; } 
+.layer:nth-child(4) { background: #FF8C32; animation-delay: 2.1s; } 
+.layer:nth-child(5) { background: #FF66C4; animation-delay: 2.7s; } 
+
+.icing {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: #ffffff; 
+  border-radius: 50% / 40%;
+  overflow: hidden;
+}
+
+.drip {
+  position: absolute;
+  width: 14px;
+  height: 25px;
+  background: #ffffff; 
+  border-radius: 50%;
+  animation: dripFall 3s ease-in-out infinite alternate;
+}
+
+.drip:nth-child(1) { left: 25px; animation-delay: 0.2s; }
+.drip:nth-child(2) { left: 80px; animation-delay: 0.6s; }
+.drip:nth-child(3) { left: 130px; animation-delay: 0.4s; }
+.drip:nth-child(4) { left: 170px; animation-delay: 0.8s; }
+
+@keyframes dripFall {
+  0% { transform: translateY(0); height: 25px; }
+  100% { transform: translateY(8px); height: 30px; }
+}
+
+.candle {
+  position: absolute;
+  bottom: 175px;
+  width: 22px;
+  height: 70px;
+  background: repeating-linear-gradient(
+    90deg,
+    #fff,
+    #fff 5px,
+    #ff7b9c 5px,
+    #ff7b9c 10px
+  );
+  border-radius: 10px;
+  animation: appear 1s forwards;
+  animation-delay: 3.3s;
+  opacity: 0;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+.flame {
+  position: absolute;
+  top: -25px;
+  width: 18px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffec85 0%, #ffb300 70%, transparent 100%);
+  box-shadow: 0 0 20px 10px rgba(255, 180, 0, 0.6);
+  animation: flicker 0.12s infinite alternate;
+  opacity: 0;
+  animation-delay: 3.7s;
+  animation-fill-mode: forwards;
+}
+@keyframes flicker {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.15) translateY(-3px); opacity: 0.9; }
+}
+.flame.blown-out {
+  
+  animation: puff-out 0.5s ease-out forwards;
+}
+@keyframes puff-out {
+  0% {    
+    transform: scale(1.1) translateY(-2px);
+    opacity: 1;
+  }
+  50% {    
+    transform: scale(1.8) translateY(-10px);
+    opacity: 0.5;
+  }
+  100% {    
+    transform: scale(1.8) translateY(-10px);
+    opacity: 0;
+    box-shadow: none;
+  }
+}
+
+
+.balloon {
+  position: absolute;
+  bottom: -150px; 
+  opacity: 0.9;
+  animation: floatUp 6s ease-in infinite;
+  z-index: 9999; 
+  user-select: none; 
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(10deg); opacity: 0; }
+}
+
+
+.button-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-btn {
+  padding: 12px 25px;
+  background-color: #8e44ad; 
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 1em;
+  font-family: "Comic Sans MS", cursive;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+  background-color: #9b59b6; 
+}
+
+
+#blowOutBtn {
+  background-color: #3498db; 
+}
+
+#blowOutBtn:hover {
+  background-color: #5dade2; 
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+  top: -20px;
+  animation: fall 5s linear forwards;
+  z-index: 9999; 
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+#fireworks {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  z-index: 9998; 
+  pointer-events: none; 
+}
+@media (max-width: 480px) {
+
+h1 {
+  
+  font-size: 2.2em; 
+}
+
+h2 {
+  
+  font-size: 1.2em;
+  margin-bottom: 1.5em; 
+}
+
+.cake { 
+  transform: scale(0.8);
+  margin-top: -40px; 
+}
+.button-container {  
+  flex-direction: row; 
+  justify-content: center; 
+  top: auto; 
+  right: auto; 
+  bottom: 20px; 
+  left: 0; 
+  right: 0;
+}
+.control-btn { 
+  padding: 10px 12px; 
+  font-size: 0.85em; 
+  white-space: nowrap; 
+}
+}

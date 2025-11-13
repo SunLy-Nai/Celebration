@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: 2px solid #ff7b9c;
+      text-align: center;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #ff7b9c;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff507a;
+    }
+
+    h2 {
+      color: #ff6b9c;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="welcome-form">
+      <h2>WELCOME</h2>
+      <input type="text" placeholder="Enter your name" required id="name">
+      <audio src="welcome.wav" id="start-sound"></audio>
+      <button id="playsound" type="button">Start</button>
+    </form>
+  </div>
+
+  <script>
+    const startButton = document.getElementById('playsound');
+    const sound = document.getElementById('start-sound');
+    const nameInput = document.getElementById('name');
+
+    startButton.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+
+      if (name === "") {
+        alert("Please enter your name 😊");
+        return;
+      }
+      sound.play();
+      setTimeout(() => {
+        localStorage.setItem("username", name);
+        window.location.href = "birthday.html";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
